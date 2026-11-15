@@ -1,6 +1,6 @@
 # maoz-main00-ci.yml  (DRAFT - managed by sync-repos.ps1; edit the template, not per-repo copies)
 # Runs CI on Maoz's PC (self-hosted runner, label maoz-main00) on every push to every branch,
-# and creates a release when the project version changes or a v* tag is pushed.
+# It does not create a release. The watcher publishes. GitHub Actions must not.
 # Security: no pull_request / pull_request_target triggers (safe for public repos); least-privilege
 # GITHUB_TOKEN per job; only actions/checkout is used, pinned to a full commit SHA.
 name: maoz-main00 CI
@@ -84,7 +84,7 @@ jobs:
   release:
     needs: ci
     # releases only from the default branch or a v* tag, never from a development branch
-    if: github.repository_owner == 'maozwe' && github.event_name != 'workflow_dispatch' && (github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch)
+    if: false  # The watcher publishes. GitHub Actions must not.
     runs-on: [self-hosted, maoz-main00]
     timeout-minutes: 30
     permissions:
